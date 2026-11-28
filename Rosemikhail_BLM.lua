@@ -391,40 +391,38 @@ function get_sets()
     ----------------------------------------------------------------
     -- MELEE "IDLE"
     ----------------------------------------------------------------
-    
-    -- Assuming that we at the very least have bard songs
 
     sets.engaged["TP"] = {
         ammo="Amar Cluster",
-        head="Null Masque",
-        body=jse.AF.body,
+        head="Ischkur Turban",
+        body="Nyame Mail",
         hands=jse.empyrean.hands,
-        legs=jse.empyrean.legs,
-        feet=jse.empyrean.feet,
+        legs="Jhakri Slops +2",
+        feet="Nyame Sollerets",
         neck="Null Loop",
         waist="Olseni Belt",
         left_ear="Telos Earring",
-        right_ear="Alabaster Earring",
-        left_ring="Gelatinous Ring +1",
-        right_ring="Petrov Ring",
+        right_ear="Cessance Earring",
+        left_ring="Murky Ring",
+        right_ring="Lehko's Ring",
         back="Null Shawl",
     }
 
     -- Sub Dancer Maxentius + Bunzi's Rod TP (as a treat)
-    sets.engaged["/DNC TP"] = { -- ~26 per WS
+    sets.engaged["/DNC TP"] = {
         ammo="Amar Cluster",
-        head="Null Masque",
-        body=jse.AF.body,
+        head=jse.empyrean.head,
+        body=jse.empyrean.body,
         hands=jse.empyrean.hands,
-        legs=jse.empyrean.legs,
+        legs="Jhakri Slops +2",
         feet=jse.empyrean.feet,
         neck="Null Loop",
-        waist="Null Belt",
-        left_ear="Cessance Earring",
-        right_ear="Alabaster Earring",
-        left_ring="Murky Ring",
-        right_ring="Petrov Ring",
-        back="Null Shawl",
+        waist="Olseni Belt",
+        left_ear="Telos Earring",
+        right_ear="Cessance Earring",
+        left_ring="Petrov Ring",
+        right_ring="Lehko's Ring",
+        back=jse.capes.tp
     }
 
     ----------------------------------------------------------------
@@ -521,8 +519,8 @@ function get_sets()
         waist="Oneiros Rope",
         left_ear="Telos Earring",
         right_ear="Crep. Earring",
-        left_ring="Lehko's Ring",
-        right_ring="Petrov Ring", -- Replace with Chirich Ring +1
+        left_ring="Petrov Ring",
+        right_ring="Lehko's Ring", -- Replace with Chirich Ring +1
         back=jse.capes.occult_acumen,
     })
 
