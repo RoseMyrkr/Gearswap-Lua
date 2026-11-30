@@ -632,6 +632,7 @@ function get_sets()
     sets.midcast["Stoneskin"] = set_combine(sets.midcast["Enhancing Magic"], {
         legs="Shedir Seraweels",                                                                                                    -- +35 Stoneskin
         neck="Nodens Gorget",                                                                                                       -- +30 Stoneskin
+        waist="Siegel Sash",                                                                                                        -- +20 Stoneskin
     })
 
     sets.midcast["Aquaveil"] = set_combine(sets.midcast["Enhancing Magic"], {                                                       -- +2 Aquaveil, 91% SIRD

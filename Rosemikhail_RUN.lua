@@ -619,7 +619,7 @@ function get_sets()
         legs="",
         feet="",
         neck="",
-        waist="",
+        waist="Siegel Sash",                                                                                                        -- +20 Stoneskin
         left_ear="",
         right_ear="",
         left_ring="",
