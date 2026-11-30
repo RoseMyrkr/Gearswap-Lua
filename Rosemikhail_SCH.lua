@@ -345,8 +345,8 @@ function get_sets()
         feet=jse.empyrean.feet,
         neck="Null Loop",
         waist="Null Belt",
-        left_ear="Telos Earring",
-        right_ear="Crep. Earring",
+        left_ear="Crep. Earring",
+        right_ear="Telos Earring",
         left_ring="Murky Ring",
         right_ring="Lehko's Ring",
         back="Null Shawl",
@@ -430,8 +430,8 @@ function get_sets()
         feet="Battlecast Gaiters",
         --neck=
         waist="Oneiros Rope",
-        left_ear="Telos Earring",
-        right_ear="Crep. Earring",
+        left_ear="Crep. Earring",
+        right_ear="Telos Earring",
         left_ring="Petrov Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.occult_acumen,
@@ -800,7 +800,7 @@ function get_sets()
     -- WEAPONSKILLS 
     ----------------------------------------------------------------
     
-    sets.ws.default = {
+    sets.ws.default = { -- Based on Retribution
         ammo="Oshasha's Treatise",
         head="Nyame Helm",
         body="Nyame Mail",
@@ -808,13 +808,14 @@ function get_sets()
         legs="Nyame Flanchard",
         feet="Nyame Sollerets",
         neck="Rep. Plat. Medal",
-        waist="Grunfeld Rope",
+        waist="Fotia Belt",
         left_ear="Moonshade Earring",
         right_ear="Ishvara Earring",
         left_ring="Epaminondas's Ring",
-        right_ring="Rufescent Ring",
+        right_ring="Metamor. Ring +1",
         back="Alabaster Mantle",
     }
+
 
     sets.ws["Retribution"] = {
         ammo="Oshasha's Treatise",
@@ -824,11 +825,11 @@ function get_sets()
         legs="Nyame Flanchard",
         feet="Nyame Sollerets",
         neck="Rep. Plat. Medal",
-        waist="Grunfeld Rope",
+        waist="Fotia Belt",
         left_ear="Moonshade Earring",
         right_ear="Ishvara Earring",
         left_ring="Epaminondas's Ring",
-        right_ring="Rufescent Ring",
+        right_ring="Metamor. Ring +1",
         back="Alabaster Mantle",
     }
 
@@ -868,35 +869,35 @@ function get_sets()
     sets.ws["Flash Nova"] = sets.ws["Seraph Strike"] -- 1000
 
     sets.ws["Black Halo"] = {  -- Use Maxentius
-        ammo="Oshasha's Treatise",
-        head="Nyame Helm",
-        body="Nyame Mail",
-        hands="Nyame Gauntlets",
-        legs="Nyame Flanchard",
+        ammo="Amar Cluster",
+        head="Ischkur Turban",
+        body=jse.empyrean.body,
+        hands=jse.empyrean.hands,
+        legs=jse.empyrean.legs,
         feet="Nyame Sollerets",
-        neck="Rep. Plat. Medal",
-        waist="Grunfeld Rope",
+        neck="Null Loop",
+        waist="Null Belt",
         left_ear="Moonshade Earring",
-        right_ear="Regal Earring",
+        right_ear="Telos Earring",
         left_ring="Epaminondas's Ring",
-        right_ring="Metamor. Ring +1",
-        back="Alabaster Mantle",
+        right_ring="Rufescent Ring",
+        back="Null Shawl",
     }
 
     sets.ws["Realmrazer"] = {
-        ammo="Oshasha's Treatise",
-        head="Nyame Helm",
-        body="Nyame Mail",
-        hands="Nyame Gauntlets",
-        legs="Nyame Flanchard",
-        feet="Nyame Sollerets",
-        neck="Rep. Plat. Medal",
-        waist="Grunfeld Rope",
-        left_ear="Malignance Earring",
-        right_ear="Regal Earring",
-        left_ring="Rufescent Ring",
-        right_ring="Metamor. Ring +1",
-        back=jse.capes.occult_acumen, -- ??
+        ammo="Amar Cluster",
+        head="Ischkur Turban",
+        body=jse.empyrean.body,
+        hands=jse.empyrean.hands,
+        legs=jse.empyrean.legs,
+        feet=jse.empyrean.feet,
+        neck="Null Loop",
+        waist="Null Belt",
+        left_ear="Crep. Earring",
+        right_ear="Telos Earring",
+        left_ring="Metamor. Ring +1",
+        right_ring="Rufescent Ring",
+        back="Null Shawl",
     }
 
     sets.ws["Myrkr"] = {

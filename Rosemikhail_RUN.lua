@@ -782,20 +782,20 @@ function get_sets()
     ----------------------------------------------------------------
 
     -- None of these have DT yet but I can figure that out later
-    sets.ws.default = {
+    sets.ws.default = { -- Default based on Resolution because yolo
         ranged=empty,
-        ammo="Knobkierrie",
-        head={name="Nyame Helm", priority=91},
-        body={name="Nyame Mail", priority=136},
-        hands={name="Nyame Gauntlets", priority=91},
+        ammo="Coiste Bodhar",
+        head=jse.empyrean.head,
+        body=jse.empyrean.body,
+        hands=jse.empyrean.hands,
         legs={name="Nyame Flanchard", priority=114},
-        feet={name="Nyame Sollerets", priority=68},
-        neck={name="Null Loop", priority=50},
-        waist="Kentarch Belt +1",
-        left_ear={name="Odnowa Earring +1", priority=110},
+        feet=jse.empyrean.feet,
+        neck="Fotia Gorget",
+        waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
         right_ear="Sherida Earring",
         left_ring="Rufescent Ring",
-        right_ring="Petrov Ring",
+        right_ring="Sroda Ring",
         back="Alabaster Mantle",
     }
 
@@ -824,30 +824,30 @@ function get_sets()
         hands=jse.empyrean.hands,
         legs={name="Nyame Flanchard", priority=114},
         feet=jse.empyrean.feet,
-        neck="Rep. Plat. Medal",
+        neck="Fotia Gorget",
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
         right_ear="Sherida Earring",
         left_ring="Rufescent Ring",
         right_ring="Sroda Ring",
-        back="Null Shawl",
+        back="Alabaster Mantle",
     }
 
     sets.ws["Hard Slash"] = {
         ranged=empty,
-        ammo="Knobkierrie",
+        ammo="Coiste Bodhar",
         head={name="Nyame Helm", priority=91},
         body=jse.empyrean.body,
         hands=jse.empyrean.hands,
         legs={name="Nyame Flanchard", priority=114},
-        feet={name="Nyame Sollerets", priority=68},
-        neck="Rep. Plat. Medal",
+        feet=jse.empyrean.feet,
+        neck="Fotia Gorget",
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
         right_ear="Sherida Earring",
         left_ring="Epaminondas's Ring",
         right_ring="Rufescent Ring",
-        back="Null Shawl",
+        back="Alabaster Mantle",
     }
 
     sets.ws["Herculean Slash"] = {
@@ -874,14 +874,14 @@ function get_sets()
         body={name="Nyame Mail", priority=136},
         hands=jse.empyrean.hands,
         legs={name="Nyame Flanchard", priority=114},
-        feet=jse.empyrean.feet,
-        neck="Rep. Plat. Medal",
-        waist="Sailfi Belt +1",
-        left_ear="Cessance Earring",
+        feet={name="Nyame Sollerets", priority=68},
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
+        left_ear="Telos Earring",
         right_ear="Sherida Earring",
         left_ring="Epaminondas's Ring",
         right_ring="Rufescent Ring",
-        back="Null Shawl",
+        back="Alabaster Mantle",
     }
 
     sets.ws["Savage Blade"] = set_combine(sets.ws.default, {
@@ -909,13 +909,13 @@ function get_sets()
         hands=jse.empyrean.hands,
         legs=jse.empyrean.legs,
         feet=jse.empyrean.feet,
-        neck="Rep. Plat. Medal",
-        waist="Sailfi Belt +1",
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
         left_ear="Moonshade Earring",
         right_ear="Sherida Earring",
         left_ring="Metamor. Ring +1",
         right_ring="Rufescent Ring",
-        back="Null Shawl",
+        back="Alabaster Mantle",
     }
 
     ----------------------------------------------------------------
