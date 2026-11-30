@@ -451,7 +451,7 @@ function get_sets()
         right_ear="Telos Earring",
         left_ring="Petrov Ring",        -- Replace with Niqmaddu Ring
         right_ring="Lehko's Ring",      -- Replace with Chirich Ring (maybe)
-        back="Null Shawl",              -- Replace with JSE cape
+        back=jse.capes.tp,              -- Replace with JSE cape
     }
 
     sets.ja["High Jump"] = sets.ja["Jump"]
