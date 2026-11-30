@@ -207,17 +207,17 @@ function get_sets()
                     main="Aettir",
                     sub="Irenic Strap +1",
                 },
-                -- ["TP"] = {
-                --     main="Aettir",
-                --     sub="Utu Grip",
-                -- },
+                ["TP"] = {
+                    main="Aettir",
+                    sub="Utu Grip",
+                },
             },
         },
         ["Lionheart"] = {
             index = 2,
             gear = {
                 main="Lionheart",
-                sub="Refined Grip +1", -- Probably Utu I guess
+                sub="Utu Grip",
             },
             engaged_sets = {"TP", "Physical", "Parrying", "Magical"},
             overrides = {},
@@ -238,7 +238,12 @@ function get_sets()
                 sub="Refined Grip +1",
             },
             engaged_sets = {"Physical", "Parrying", "Magical", "TP"},
-            overrides = {},
+            overrides = {
+                ["TP"] = {
+                    main="Kaja Chopper",
+                    sub="Utu Grip",
+                },
+            },
         },
         ["Kaja Axe"] = {
             index = 5,

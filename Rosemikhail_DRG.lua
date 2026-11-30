@@ -178,7 +178,7 @@ function get_sets()
             index = 1,
             gear = {
                 main="Shining One",
-                sub="Khonsu",
+                sub="Utu Grip",
             },
             engaged_sets = {"TP", "Safety"},
             overrides = {},
@@ -215,7 +215,7 @@ function get_sets()
             index = 4,
             gear = {
                 main="Malignance Pole",
-                sub="Khonsu",
+                sub="Utu Grip",
             },
             engaged_sets = {"TP", "Safety"},
             overrides = {},
