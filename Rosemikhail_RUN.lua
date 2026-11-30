@@ -228,22 +228,17 @@ function get_sets()
                 main="Naegling",
                 sub=empty,
             },
-            engaged_sets = {"Physical", "Parrying", "Magical", "TP"},
+            engaged_sets = {"TP", "Physical", "Parrying", "Magical"},
             overrides = {},
         },
         ["Kaja Chopper"] = {
             index = 4,
             gear = {
                 main="Kaja Chopper",
-                sub="Refined Grip +1",
+                sub="Utu Grip",
             },
-            engaged_sets = {"Physical", "Parrying", "Magical", "TP"},
-            overrides = {
-                ["TP"] = {
-                    main="Kaja Chopper",
-                    sub="Utu Grip",
-                },
-            },
+            engaged_sets = {"TP", "Physical", "Parrying", "Magical"},
+            overrides = {},
         },
         ["Kaja Axe"] = {
             index = 5,
@@ -251,7 +246,7 @@ function get_sets()
                 main="Kaja Axe",
                 sub=empty,
             },
-            engaged_sets = {"Physical", "Parrying", "Magical", "TP"},
+            engaged_sets = {"TP", "Physical", "Parrying", "Magical"},
             overrides = {},
         },
     }
