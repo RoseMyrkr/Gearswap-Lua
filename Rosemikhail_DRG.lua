@@ -5,8 +5,13 @@ include("Modes.lua")
 -- NOTES
 ----------------------------------------------------------------
 
--- When I feel a bit more geared, higher Gleti's, Mastered, etc.
--- High buff vs low buff WS sets (sets.ws["Stardiver"].high_buff, etc.)
+-- Considerations
+    -- Potentially a wyvern DT overlay toggle
+    -- Switch to Ephramad's Ring (sigh....)
+    -- Consider ody specific engaged sets (this means no Hasso or Last Resort) and allow for lower gear haste in regular sets
+    -- Note that the sets cater a lot to Shining One specifically. Maybe there needs to be special handling for WS sets.[weapon_mode.current]["Stardiver"]?
+
+    -- High buff vs low buff WS sets (sets.ws["Stardiver"].high_buff, etc.)
     -- local set_exists = sets.ws[spell.name]
 
     -- if set_exists then
@@ -18,23 +23,6 @@ include("Modes.lua")
     -- else
     --     equip_set_and_weapon(sets.ws.default) -- Unhandled Weapon Skills
     -- end
-
--- Potentially a wyvern DT overlay toggle
-
--- Weapon Skills
--- Vim's Torque +1
--- Fotia gorget
--- Fotia belt
-
--- Consider ody specific engaged sets (this means no Hasso or Last Resort) and allow for lower gear haste in regular sets
-
--- Switch to Ephramad's Ring (sigh....)
-
--- Drakesbane requires more critty things
-
--- Note that the sets cater a lot to Shining One specifically. Maybe there needs to be special handling for WS sets.[weapon_mode.current]["Stardiver"]?
-
--- The speed toggle is somewhat redundant right now
 
 ----------------------------------------------------------------
 -- VARIABLES & COMMANDS
@@ -57,7 +45,7 @@ breath_map = {
     ["Hydro Breath"] = "Elemental Breath",
     ["Lightning Breath"] = "Elemental Breath",
     ["Healing Breath"] = "Healing Breath",
-    ["Healing Breath II"] = "Healing Breath", -- Not sure if this or the following are needed
+    ["Healing Breath II"] = "Healing Breath",
     ["Healing Breath III"] = "Healing Breath",
     ["Healing Breath IV"] = "Healing Breath",
 }
@@ -298,6 +286,7 @@ function get_sets()
     -- IDLE MODES
     ----------------------------------------------------------------
 
+    -- There is a case for having a separate no-wyvern set (Hearty Earring, Warder's Charm, etc.)
     sets.idle["Normal"] = {                 -- 29 PDT, 22 DT (51 PDT, Cap MDT with Shell V)
         ammo="Staunch Tathlum",             -- 2 DT
         head="Null Masque",                 -- 10 DT, 2 Regain
@@ -306,7 +295,7 @@ function get_sets()
         legs="Gleti's Breeches",            -- 8 PDT, 3 Regain
         feet="Gleti's Boots",               -- 5 PDT, 2 Regain
         neck={ name="Dgn. Collar +1", augments={'Path: A',}}, -- Wyvern level, ??? Wyvern DT
-        waist="Null Belt",                  -- Replace with Carrier's Sash
+        waist="Carrier's Sash",
         left_ear="Arete del Luna +1",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}}, -- Wyvern level
         left_ring="Murky Ring",             -- 10 DT
