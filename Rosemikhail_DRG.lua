@@ -780,6 +780,35 @@ function precast(spell)
         add_to_chat(123, "Consider disabling the speed toggle!")
     end
 
+    -- weapon_mode = M{} -- This is automatically populated (consider that this has multiple weapons in it)
+    -- high_buff = false
+
+    -- sets.ws.default
+    -- sets.ws["Name"]
+    -- sets.ws["Name"].high_buff
+    -- sets.ws.shining_one.default
+    -- sets.ws.shining_one["Name"]
+    -- sets.ws.shining_one["Name"].high_buff
+
+    -- -- Check whether a base set or a high buff set exists for the ws category and equip it or a default
+    -- function select_weaponskill (ws_category)
+    --     if ws_category[spell.name] then
+    --         if high_buff and ws_category[spell.name].high_buff then
+    --             equip_set_and_weapon(ws_category[spell.name].high_buff)
+    --         else
+    --             equip_set_and_weapon(ws_category[spell.name])
+    --         end
+    --     else
+    --         equip_set_and_weapon(ws_category.default)
+    --     end
+    -- end
+
+    -- if weapon_mode.current == "Shining One" then
+    --     select_weaponskill (sets.ws.shining_one, spell.name)
+    -- else
+    --     select_weaponskill (sets.ws, spell.name)
+    -- end
+
     if spell.type == "WeaponSkill" then
         if sets.ws[spell.name] then
             equip_set_and_weapon(sets.ws[spell.name])
