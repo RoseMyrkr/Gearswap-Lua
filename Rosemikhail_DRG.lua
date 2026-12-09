@@ -9,20 +9,9 @@ include("Modes.lua")
     -- Potentially a wyvern DT overlay toggle
     -- Switch to Ephramad's Ring (sigh....)
     -- Consider ody specific engaged sets (this means no Hasso or Last Resort) and allow for lower gear haste in regular sets
-    -- Note that the sets cater a lot to Shining One specifically. Maybe there needs to be special handling for WS sets.[weapon_mode.current]["Stardiver"]?
 
-    -- High buff vs low buff WS sets (sets.ws["Stardiver"].high_buff, etc.)
-    -- local set_exists = sets.ws[spell.name]
-
-    -- if set_exists then
-    --     if high_buff == true and set_exists.high_buff then
-    --         equip_set_and_weapon(set_exists.high_buff)
-    --     else
-    --         equip_set_and_weapon(set_exists)
-    --     end
-    -- else
-    --     equip_set_and_weapon(sets.ws.default) -- Unhandled Weapon Skills
-    -- end
+-- Sim my sets now that I have the Odin body + Relic head upgraded
+-- Set up shining one and regular sets, and do high buff and low buff for both
 
 ----------------------------------------------------------------
 -- VARIABLES & COMMANDS
@@ -35,6 +24,7 @@ idle_mode = M{"Normal", "DT"}
 
 toggle_speed = "Off"
 weapon_lock = "Off"
+low_buff = "Off"
 
 -- Midcast helpers
 breath_map = {
@@ -57,12 +47,13 @@ send_command("bind f7 gs c idlemode")
 send_command("bind f8 gs c lockweapon")
 
 send_command("bind f9 gs c togglespeed")
+send_command("bind f10 gs c lowbuff")
 send_command("bind f12 gs c toggletextbox")
 
 -- Help Text
 add_to_chat(123, "F5: Cycle weapon mode, F6: Cycle engaged mode")
 add_to_chat(123, "F7: Cycle idle mode, F8: Lock weapon")
-add_to_chat(123, "F9: Toggle speed gear")
+add_to_chat(123, "F9: Toggle speed gear, F10: Toggle low buff")
 add_to_chat(123, "F12: Hide information text box")
 
 ----------------------------------------------------------------
@@ -85,12 +76,13 @@ function build_info_box()
     end
 
     local output = string.format(
-        "[F5] Weapon: %s [F6] Engaged: %s [F7] Idle: %s [F8] Weapon Lock: %s [F9] Speed: %s",
+        "[F5] Weapon: %s [F6] Engaged: %s [F7] Idle: %s [F8] Weapon Lock: %s [F9] Speed: %s [F10] Low Buff: %s",
         weapon_mode.current,
         engaged_mode.current,
         idle_mode.current,
         format_toggle(weapon_lock),
-        format_toggle(toggle_speed)
+        format_toggle(toggle_speed),
+        format_toggle(low_buff)
     )
 
     text_box:text(output)
@@ -136,7 +128,7 @@ end
 ----------------------------------------------------------------
 
 function update_lockstyle()
-    send_command("wait 5;input /lockstyleset 17")
+    send_command("wait 5;input /lockstyleset 16") -- Relic
 end
 
 function update_macro_book()
@@ -242,7 +234,7 @@ function get_sets()
     }
 
     jse.relic = {
-        head="Pteroslaver Armet +2",
+        head="Pteroslaver Armet +4",
         body="Pteroslaver Mail +2",
         hands="Pteroslaver Finger Gauntlets +4",
         legs="Pteroslaver Brais +3",
@@ -316,43 +308,45 @@ function get_sets()
         ranged=empty,
         ammo="Coiste Bodhar",
         head="Flam. Zucchetto +2",     -- Replace with Hjarrandi Helm
-        body=jse.empyrean.body,
+        body="Hjarrandi Breast.",
         hands=jse.empyrean.hands,
-        legs=jse.empyrean.legs,
+        legs="Nyame Flanchard",
         feet="Flam. Gambieras +2",
-        neck="Loricate Torque +1",     -- Replace with Vim Torque +1
-        waist="Kentarch Belt +1",
+        neck="Vim Torque +1",
+        waist="Sailfi Belt +1",
         left_ear="Sherida Earring",
-        right_ear="Sroda Earring",
+        right_ear="Cessance Earring",
         left_ring="Murky Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.tp,
     }
 
-    sets.engaged["TP"].no_wyvern = set_combine(sets.engaged["TP"], {
-        right_ear="Telos Earring",
-    })
+    -- Uncomment when Sroda Earring is being used
+    -- sets.engaged["TP"].no_wyvern = set_combine(sets.engaged["TP"], {
+    --     right_ear="Telos Earring",
+    -- })
 
     sets.engaged["Fencer"] = { -- Sword
         ranged=empty,
         ammo="Coiste Bodhar",
-        head="Flam. Zucchetto +2",  -- Replace with Hjarrandi Helm
+        head="Ischkur Turban",
         body=jse.empyrean.body,
         hands=jse.empyrean.hands,
         legs=jse.empyrean.legs,
         feet=jse.empyrean.feet,
-        neck="Null Loop",           -- Replace with Vim Torque +1
+        neck="Vim Torque +1",
         waist="Kentarch Belt +1",
         left_ear="Sherida Earring",
-        right_ear="Sroda Earring",
-        left_ring="Petrov Ring",
+        right_ear="Cessance Earring",
+        left_ring="Murky Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.tp,
     }
 
-    sets.engaged["Fencer"].no_wyvern = set_combine(sets.engaged["Fencer"], {
-        right_ear="Telos Earring",
-    })
+    -- Uncomment when Sroda Earring is being used
+    -- sets.engaged["Fencer"].no_wyvern = set_combine(sets.engaged["Fencer"], {
+    --     right_ear="Telos Earring",
+    -- })
 
     sets.engaged["Safety"] = { -- Maximal DT and MEVA if I'm suffering
         ranged=empty,
@@ -375,22 +369,22 @@ function get_sets()
         right_ear="Telos Earring",
     })
 
-    -- I'm just assuming BRD and COR are buffing me
+    -- I'm just assuming RDM, BRD and COR are buffing me + I'm using Sublime Sushi
     sets.engaged["Kraken"] = { -- /DNC
         ranged=empty,
-        ammo="Coiste Bodhar",
-        head="Flam. Zucchetto +2",  -- Replace with Hjarrandi Helm
+        ammo="Amar Cluster",
+        head="Ischkur Turban",
         body=jse.empyrean.body,
         hands=jse.empyrean.hands,
         legs=jse.empyrean.legs,
-        feet="Flam. Gambieras +2",
-        neck="Loricate Torque +1",  -- Replace with Vim Torque +1
-        waist="Kentarch Belt +1",
-        left_ear="Sherida Earring",
+        feet=jse.empyrean.feet,
+        neck="Null Loop",
+        waist="Null Belt",
+        left_ear="Crep. Earring",
         right_ear="Telos Earring",
         left_ring="Murky Ring",
         right_ring="Lehko's Ring",
-        back=jse.capes.tp,
+        back="Null Shawl",
     }
 
     ----------------------------------------------------------------
@@ -484,14 +478,14 @@ function get_sets()
     }
 
     ----------------------------------------------------------------
-    -- WEAPONSKILLS
+    -- SHINING ONE WEAPONSKILLS
     ----------------------------------------------------------------
 
     sets.ws.default = { -- Generic physical, based on Stardiver because shrug
         ranged=empty,
         ammo="Coiste Bodhar",
         head=jse.empyrean.head,
-        body="Gleti's Cuirass",
+        body="Hjarrandi Breast.",
         hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
         feet="Gleti's Boots",
@@ -515,17 +509,51 @@ function get_sets()
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
+        right_ear="Thrud Earring",
+        left_ring="Sroda Ring",
+        right_ring="Lehko's Ring",
+        back=jse.capes.str_crit,
+    }
+
+    sets.ws["Impulse Drive"].low_buff = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body="Hjarrandi Breast.",
+        hands=jse.relic.hands,
+        legs=jse.empyrean.legs,
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
         left_ring="Sroda Ring",
         right_ring="Lehko's Ring",
-        back=jse.capes.str_crit, -- Question this, but the sim likes it
+        back=jse.capes.str_crit,
     }
 
     sets.ws["Penta Thrust"] = {
         ranged=empty,
         ammo="Coiste Bodhar",
-        head="Gleti's Mask",
-        body="Gleti's Cuirass",
+        head=jse.relic.head,
+        body="Hjarrandi Breast.",
+        hands="Flam. Manopolas +2",
+        legs=jse.empyrean.legs,
+        feet="Flam. Gambieras +2",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Sherida Earring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Epaminondas's Ring",
+        right_ring="Lehko's Ring",
+        back=jse.capes.str_crit,
+    }
+
+    sets.ws["Penta Thrust"].low_buff = {
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head=jse.relic.head,
+        body="Hjarrandi Breast.",
         hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
         feet="Gleti's Boots",
@@ -533,33 +561,33 @@ function get_sets()
         waist="Sailfi Belt +1",
         left_ear="Sherida Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Rufescent Ring",
+        left_ring="Petrov Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
-    }
-
-    sets.ws["Raiden Thrust"] = {
-        ranged=empty,
-        ammo="Knobkierrie",
-        head="Nyame Helm",
-        body="Sacro Breastplate",
-        hands="Nyame Gauntlets",
-        legs="Nyame Flanchard",
-        feet="Nyame Sollerets",
-        neck="Sibyl Scarf",
-        waist="Orpheus's Sash",
-        left_ear="Moonshade Earring",
-        right_ear="Friomisi Earring",
-        left_ring="Epaminondas's Ring",
-        right_ring="Metamor. Ring +1",
-        back=jse.capes.str_wsd, -- Replace with INT WSD
     }
 
     sets.ws["Stardiver"] = {
         ranged=empty,
         ammo="Coiste Bodhar",
-        head=jse.empyrean.head,
+        head=jse.relic.head,
         body="Gleti's Cuirass",
+        hands="Gleti's Gauntlets",
+        legs=jse.empyrean.legs,
+        feet="Gleti's Boots",
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
+        left_ear="Moonshade Earring",
+        right_ear="Sherida Earring",
+        left_ring="Sroda Ring",
+        right_ring="Lehko's Ring",
+        back=jse.capes.str_crit,
+    }
+
+    sets.ws["Stardiver"].low_buff = {
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head=jse.empyrean.head,
+        body="Hjarrandi Breast.",
         hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
         feet="Gleti's Boots",
@@ -583,6 +611,23 @@ function get_sets()
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
+        right_ear="Thrud Earring",
+        left_ring="Epaminondas's Ring",
+        right_ring="Lehko's Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Sonic Thrust"].low_buff = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body="Hjarrandi Breast.",
+        hands=jse.relic.hands,
+        legs=jse.empyrean.legs,
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
         left_ring="Epaminondas's Ring",
         right_ring="Lehko's Ring",
@@ -594,6 +639,23 @@ function get_sets()
         ammo="Knobkierrie",
         head=jse.empyrean.head,
         body="Gleti's Cuirass",
+        hands=jse.relic.hands,
+        legs="Gleti's Breeches",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Thrud Earring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Epaminondas's Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Cammlain's Torment"].low_buff = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body="Hjarrandi Breast.",
         hands=jse.relic.hands,
         legs=jse.empyrean.legs,
         feet="Nyame Sollerets",
@@ -609,8 +671,25 @@ function get_sets()
     sets.ws["Drakesbane"] = {
         ranged=empty,
         ammo="Coiste Bodhar",
-        head=jse.empyrean.head,
+        head=jse.relic.head,
         body="Gleti's Cuirass",
+        hands="Flam. Manopolas +2",
+        legs=jse.empyrean.legs,
+        feet="Flam. Gambieras +2",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
+        right_ear="Sherida Earring",
+        left_ring="Sroda Ring",
+        right_ring="Lehko's Ring",
+        back=jse.capes.str_crit,
+    }
+
+    sets.ws["Drakesbane"].low_buff = {
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head=jse.empyrean.head,
+        body="Hjarrandi Breast.",
         hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
         feet="Gleti's Boots",
@@ -623,8 +702,41 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    -- Sword
+    sets.ws["Raiden Thrust"] = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head="Nyame Helm",
+        body="Sacro Breastplate",
+        hands="Nyame Gauntlets",
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck="Sibyl Scarf",
+        waist="Orpheus's Sash",
+        left_ear="Moonshade Earring",
+        right_ear="Friomisi Earring",
+        left_ring="Epaminondas's Ring",
+        right_ring="Metamor. Ring +1",
+        back=jse.capes.str_wsd, -- Replace with INT WSD
+    }
+
     sets.ws["Savage Blade"] = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body=jse.empyrean.body,
+        hands=jse.relic.hands,
+        legs="Gleti's Breeches",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Thrud Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Epaminondas's Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Savage Blade"].low_buff = {
         ranged=empty,
         ammo="Knobkierrie",
         head=jse.empyrean.head,
@@ -641,8 +753,24 @@ function get_sets()
         back=jse.capes.str_wsd,
     }
 
-    -- Club
     sets.ws["Judgement"] = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body="Nyame Mail",
+        hands=jse.relic.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck="Null Loop",
+        waist="Kentarch Belt +1",
+        left_ear="Thrud Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Epaminondas's Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Judgement"].low_buff = {
         ranged=empty,
         ammo="Knobkierrie",
         head=jse.empyrean.head,
@@ -661,6 +789,23 @@ function get_sets()
 
     -- Staff
     sets.ws["Retribution"] = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body=jse.empyrean.body,
+        hands=jse.relic.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Fotia Belt",
+        left_ear="Moonshade Earring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Epaminondas's Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Retribution"].low_buff = {
         ranged=empty,
         ammo="Knobkierrie",
         head=jse.empyrean.head,
@@ -780,21 +925,27 @@ function precast(spell)
         add_to_chat(123, "Consider disabling the speed toggle!")
     end
 
+    -- Note that there's no low buff version of the default set, maybe amend later?
+    -- With this current iteration, I NEED to have weapon skills defined in both otherwise they will revert to the respective default
+    -- This is not great for stuff that doesn't even use a staff as well. Need to change how this code works. The function will probably become shining one-specific
+    -- Maybe figure out how to do this in a different way...
+
     -- weapon_mode = M{} -- This is automatically populated (consider that this has multiple weapons in it)
-    -- high_buff = false
+    -- low_buff = false
 
     -- sets.ws.default
     -- sets.ws["Name"]
-    -- sets.ws["Name"].high_buff
+    -- sets.ws["Name"].low_buff
     -- sets.ws.shining_one.default
     -- sets.ws.shining_one["Name"]
-    -- sets.ws.shining_one["Name"].high_buff
+    -- sets.ws.shining_one["Name"].low_buff
 
-    -- -- Check whether a base set or a high buff set exists for the ws category and equip it or a default
-    -- function select_weaponskill (ws_category)
-    --     if ws_category[spell.name] then
-    --         if high_buff and ws_category[spell.name].high_buff then
-    --             equip_set_and_weapon(ws_category[spell.name].high_buff)
+    -- -- Check whether a base set or a low buff set exists for the ws category and equip it or a default
+    -- -- This could also be used for accuracy sets, though I would need to create a new mode selector (normal, low buff, acc)
+    -- local function select_weaponskill (ws_category)
+    --     if ws_category[spell.name] then -- Could maybe move this check to the else
+    --         if low_buff and ws_category[spell.name].low_buff then
+    --             equip_set_and_weapon(ws_category[spell.name].low_buff)
     --         else
     --             equip_set_and_weapon(ws_category[spell.name])
     --         end
@@ -811,7 +962,11 @@ function precast(spell)
 
     if spell.type == "WeaponSkill" then
         if sets.ws[spell.name] then
-            equip_set_and_weapon(sets.ws[spell.name])
+            if low_buff == "On" and sets.ws[spell.name].low_buff then
+                equip_set_and_weapon(sets.ws[spell.name].low_buff)
+            else
+                equip_set_and_weapon(sets.ws[spell.name])
+            end
         else
             equip_set_and_weapon(sets.ws.default) -- Unhandled Weapon Skills
         end
@@ -947,6 +1102,9 @@ function self_command(command)
         toggle_speed = handle_toggle(toggle_speed, "Speed")
         idle()
 
+    elseif main_command == "lowbuff" then
+        low_buff = handle_toggle(low_buff, "Low Buff")
+
     elseif main_command == "toggletextbox" then
         text_box:visible(not text_box:visible())
 
@@ -964,5 +1122,6 @@ function file_unload(file_name)
     send_command("unbind f8")
 
     send_command("unbind f9")
+    send_command("unbind f10")
     send_command("unbind f12")
 end
