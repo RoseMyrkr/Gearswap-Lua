@@ -484,6 +484,23 @@ function get_sets()
     sets.ws.default = { -- Generic physical, based on Stardiver because shrug
         ranged=empty,
         ammo="Coiste Bodhar",
+        head=jse.relic.head,
+        body="Gleti's Cuirass",
+        hands="Gleti's Gauntlets",
+        legs=jse.empyrean.legs,
+        feet="Gleti's Boots",
+        neck="Fotia Gorget",
+        waist="Fotia Belt",
+        left_ear="Moonshade Earring",
+        right_ear="Sherida Earring",
+        left_ring="Sroda Ring",
+        right_ring="Lehko's Ring",
+        back=jse.capes.str_crit,
+    }
+
+    sets.ws.default.low_buff = { -- Generic physical, based on Stardiver because shrug
+        ranged=empty,
+        ammo="Coiste Bodhar",
         head=jse.empyrean.head,
         body="Hjarrandi Breast.",
         hands="Flam. Manopolas +2",
