@@ -925,40 +925,35 @@ function precast(spell)
         add_to_chat(123, "Consider disabling the speed toggle!")
     end
 
-    -- Note that there's no low buff version of the default set, maybe amend later?
-    -- With this current iteration, I NEED to have weapon skills defined in both otherwise they will revert to the respective default
-    -- This is not great for stuff that doesn't even use a staff as well. Need to change how this code works. The function will probably become shining one-specific
-    -- Maybe figure out how to do this in a different way...
+    --[[
 
-    -- weapon_mode = M{} -- This is automatically populated (consider that this has multiple weapons in it)
-    -- low_buff = false
+    Potential handling for shining one vs other polearm sets
+    There is potential for extending for accuracy
+    Test how this works AFTER I've gotten Trishula
 
-    -- sets.ws.default
-    -- sets.ws["Name"]
-    -- sets.ws["Name"].low_buff
-    -- sets.ws.shining_one.default
-    -- sets.ws.shining_one["Name"]
-    -- sets.ws.shining_one["Name"].low_buff
+    sets.ws["Impulse Drive"]
+    sets.ws["Impulse Drive"].low_buff
+    sets.ws["Impulse Drive"].shining_one
+    sets.ws["Impulse Drive"].shining_one.low_buff
 
-    -- -- Check whether a base set or a low buff set exists for the ws category and equip it or a default
-    -- -- This could also be used for accuracy sets, though I would need to create a new mode selector (normal, low buff, acc)
-    -- local function select_weaponskill (ws_category)
-    --     if ws_category[spell.name] then -- Could maybe move this check to the else
-    --         if low_buff and ws_category[spell.name].low_buff then
-    --             equip_set_and_weapon(ws_category[spell.name].low_buff)
-    --         else
-    --             equip_set_and_weapon(ws_category[spell.name])
-    --         end
-    --     else
-    --         equip_set_and_weapon(ws_category.default)
-    --     end
-    -- end
+    local ws_set = sets.ws.default
 
-    -- if weapon_mode.current == "Shining One" then
-    --     select_weaponskill (sets.ws.shining_one, spell.name)
-    -- else
-    --     select_weaponskill (sets.ws, spell.name)
-    -- end
+    if sets.ws[spell.name] then
+        ws_set = sets.ws[spell.name]
+    end
+    
+    if weapon_mode.current == "Shining One" and ws_set.shining_one then -- Tbh this allows for a default.shining_one lol
+        ws_set = ws_set.shining_one
+    end
+    
+    if low_buff == "On" and ws_set.low_buff then
+        ws_set = ws_set.low_buff
+    end
+
+    equip_set_and_weapon(ws_set) -- Unhandled Weapon Skills
+    
+    ]]
+
 
     if spell.type == "WeaponSkill" then
         if sets.ws[spell.name] then
