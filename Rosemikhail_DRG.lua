@@ -427,7 +427,7 @@ function get_sets()
         body=jse.AF.body,
         hands=jse.AF.hands,
         legs=jse.relic.legs,
-        feet="Flam. Gambieras +2",      -- Replace with Ostro Greaves
+        feet="Ostro Greaves",
         neck="Vim Torque +1",
         waist="Sailfi Belt +1",
         left_ear="Sherida Earring",
