@@ -250,13 +250,13 @@ function get_sets()
     }
 
     jse.capes = {
-        tp={ name="Brigantia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+        dex_da={ name="Brigantia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
         str_wsd={ name="Brigantia's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}}, --Diarmuid, Impulse Drive, Camlann's Torment, Savage Blade
         str_crit={ name="Brigantia's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Crit.hit rate+10','Phys. dmg. taken-10%',}}, -- Stardiver Shining One, Drakesbane
+        str_da={ name="Brigantia's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, -- Stardiver No Shining One
+        dex_stp={ name="Brigantia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Store TP"+10','Phys. dmg. taken-10%',}}, -- Kraken Club TP
     }
 
-    -- DEX Store TP: Dex +20, Accuracy +20 Attack +20, Accuracy +10, Store TP+10, Phys. dmg. taken -10% (Kraken Club TP)
-    -- STR DA: STR+20, Accuracy+20 Attack+20, STR+10, Dbl.Atk.+10, Phys. dmg. taken-10% (Stardiver No Shining One)
     -- DEX WSD: DEX+20, Accuracy+20 Attack+20, DEX+10, Weapon skill damage+10%, Phys. dmg. taken-10% (Geirskogul)
     -- INT WSD: INT +30, Magic Acc / Magic Dmg +20, Weapon skill damage +10%, Phys. dmg. taken-10% (Magic WS like Cataclysm or Aeolian Edge)
 
@@ -304,49 +304,51 @@ function get_sets()
     -- MELEE "IDLE"
     ----------------------------------------------------------------
 
+    -- Assuming Haste I + BRD songs - I can put together low-haste sets later if I feel like it
+
     sets.engaged["TP"] = { -- /SAM /DRK
         ranged=empty,
         ammo="Coiste Bodhar",
-        head="Flam. Zucchetto +2",     -- Replace with Hjarrandi Helm
+        head="Hjarrandi Helm",
         body="Hjarrandi Breast.",
         hands=jse.empyrean.hands,
         legs="Nyame Flanchard",
         feet="Flam. Gambieras +2",
         neck="Vim Torque +1",
-        waist="Sailfi Belt +1",
+        waist="Kentarch Belt +1",
         left_ear="Sherida Earring",
-        right_ear="Cessance Earring",
-        left_ring="Murky Ring",
+        right_ear="Sroda Earring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
-        back=jse.capes.tp,
+        back=jse.capes.dex_da,
     }
 
     -- Uncomment when Sroda Earring is being used
-    -- sets.engaged["TP"].no_wyvern = set_combine(sets.engaged["TP"], {
-    --     right_ear="Telos Earring",
-    -- })
+    sets.engaged["TP"].no_wyvern = set_combine(sets.engaged["TP"], {
+        right_ear="Telos Earring",
+    })
 
     sets.engaged["Fencer"] = { -- Sword
         ranged=empty,
         ammo="Coiste Bodhar",
-        head="Ischkur Turban",
+        head="Hjarrandi Helm",
         body=jse.empyrean.body,
         hands=jse.empyrean.hands,
-        legs=jse.empyrean.legs,
+        legs="Nyame Flanchard",
         feet=jse.empyrean.feet,
         neck="Vim Torque +1",
         waist="Kentarch Belt +1",
         left_ear="Sherida Earring",
-        right_ear="Cessance Earring",
-        left_ring="Murky Ring",
+        right_ear="Sroda Earring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
-        back=jse.capes.tp,
+        back=jse.capes.dex_da,
     }
 
     -- Uncomment when Sroda Earring is being used
-    -- sets.engaged["Fencer"].no_wyvern = set_combine(sets.engaged["Fencer"], {
-    --     right_ear="Telos Earring",
-    -- })
+    sets.engaged["Fencer"].no_wyvern = set_combine(sets.engaged["Fencer"], {
+        right_ear="Telos Earring",
+    })
 
     sets.engaged["Safety"] = { -- Maximal DT and MEVA if I'm suffering
         ranged=empty,
@@ -357,12 +359,12 @@ function get_sets()
         legs="Nyame Flanchard",
         feet="Nyame Sollerets",
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
-        waist="Sailfi Belt +1",
+        waist="Kentarch Belt +1",
         left_ear="Sherida Earring",
         right_ear="Sroda Earring",
-        left_ring="Murky Ring",
-        right_ring="Lehko's Ring",
-        back=jse.capes.tp,
+        left_ring="Niqmaddu Ring",
+        right_ring="Moonbeam Ring",
+        back=jse.capes.dex_da,
     }
 
     sets.engaged["Safety"].no_wyvern = set_combine(sets.engaged["Safety"], {
@@ -382,10 +384,12 @@ function get_sets()
         waist="Null Belt",
         left_ear="Crep. Earring",
         right_ear="Telos Earring",
-        left_ring="Murky Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
-        back="Null Shawl",
+        back=jse.capes.dex_stp,
     }
+
+    
 
     ----------------------------------------------------------------
     -- PRECAST
@@ -434,7 +438,7 @@ function get_sets()
         right_ear="Telos Earring",
         left_ring="Petrov Ring",        -- Replace with Niqmaddu Ring
         right_ring="Lehko's Ring",      -- Replace with Chirich Ring (maybe)
-        back=jse.capes.tp,
+        back=jse.capes.dex_da,
     }
 
     sets.ja["High Jump"] = sets.ja["Jump"]
