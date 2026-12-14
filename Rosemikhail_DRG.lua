@@ -389,8 +389,6 @@ function get_sets()
         back=jse.capes.dex_stp,
     }
 
-    
-
     ----------------------------------------------------------------
     -- PRECAST
     ----------------------------------------------------------------
@@ -488,16 +486,16 @@ function get_sets()
     sets.ws.default = { -- Generic physical, based on Stardiver because shrug
         ranged=empty,
         ammo="Coiste Bodhar",
-        head=jse.relic.head,
+        head="Blistering Sallet +1",
         body="Gleti's Cuirass",
-        hands="Gleti's Gauntlets",
+        hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
-        feet="Gleti's Boots",
+        feet="Flam. Gambieras +2",
         neck="Fotia Gorget",
         waist="Fotia Belt",
         left_ear="Moonshade Earring",
-        right_ear="Sherida Earring",
-        left_ring="Sroda Ring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -530,8 +528,8 @@ function get_sets()
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
-        right_ear="Thrud Earring",
-        left_ring="Sroda Ring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -539,7 +537,7 @@ function get_sets()
     sets.ws["Impulse Drive"].low_buff = {
         ranged=empty,
         ammo="Knobkierrie",
-        head=jse.empyrean.head,
+        head="Blistering Sallet +1",
         body="Hjarrandi Breast.",
         hands=jse.relic.hands,
         legs=jse.empyrean.legs,
@@ -548,7 +546,7 @@ function get_sets()
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Sroda Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -556,7 +554,7 @@ function get_sets()
     sets.ws["Penta Thrust"] = {
         ranged=empty,
         ammo="Coiste Bodhar",
-        head=jse.relic.head,
+        head="Blistering Sallet +1",
         body="Hjarrandi Breast.",
         hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
@@ -565,7 +563,7 @@ function get_sets()
         waist="Sailfi Belt +1",
         left_ear="Sherida Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Epaminondas's Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -573,7 +571,7 @@ function get_sets()
     sets.ws["Penta Thrust"].low_buff = {
         ranged=empty,
         ammo="Coiste Bodhar",
-        head=jse.relic.head,
+        head="Blistering Sallet +1",
         body="Hjarrandi Breast.",
         hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
@@ -582,7 +580,7 @@ function get_sets()
         waist="Sailfi Belt +1",
         left_ear="Sherida Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Petrov Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -590,16 +588,16 @@ function get_sets()
     sets.ws["Stardiver"] = {
         ranged=empty,
         ammo="Coiste Bodhar",
-        head=jse.relic.head,
+        head="Blistering Sallet +1",
         body="Gleti's Cuirass",
-        hands="Gleti's Gauntlets",
+        hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
-        feet="Gleti's Boots",
+        feet="Flam. Gambieras +2",
         neck="Fotia Gorget",
         waist="Fotia Belt",
         left_ear="Moonshade Earring",
-        right_ear="Sherida Earring",
-        left_ring="Sroda Ring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -607,16 +605,16 @@ function get_sets()
     sets.ws["Stardiver"].low_buff = {
         ranged=empty,
         ammo="Coiste Bodhar",
-        head=jse.empyrean.head,
+        head="Blistering Sallet +1",
         body="Hjarrandi Breast.",
         hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
         feet="Gleti's Boots",
         neck="Fotia Gorget",
-        waist="Sailfi Belt +1",
+        waist="Fotia Belt",
         left_ear="Moonshade Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Sroda Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -627,13 +625,13 @@ function get_sets()
         head=jse.empyrean.head,
         body="Gleti's Cuirass",
         hands=jse.relic.hands,
-        legs=jse.empyrean.legs,
+        legs=jse.AF.legs,
         feet="Nyame Sollerets",
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
         right_ear="Thrud Earring",
-        left_ring="Epaminondas's Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_wsd,
     }
@@ -641,7 +639,7 @@ function get_sets()
     sets.ws["Sonic Thrust"].low_buff = {
         ranged=empty,
         ammo="Knobkierrie",
-        head=jse.empyrean.head,
+        head="Blistering Sallet +1",
         body="Hjarrandi Breast.",
         hands=jse.relic.hands,
         legs=jse.empyrean.legs,
@@ -650,7 +648,7 @@ function get_sets()
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Epaminondas's Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -667,7 +665,7 @@ function get_sets()
         waist="Sailfi Belt +1",
         left_ear="Thrud Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Epaminondas's Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Sroda Ring",
         back=jse.capes.str_wsd,
     }
@@ -684,7 +682,7 @@ function get_sets()
         waist="Sailfi Belt +1",
         left_ear="Moonshade Earring",
         right_ear="Thrud Earring",
-        left_ring="Epaminondas's Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -692,16 +690,16 @@ function get_sets()
     sets.ws["Drakesbane"] = {
         ranged=empty,
         ammo="Coiste Bodhar",
-        head=jse.relic.head,
-        body="Gleti's Cuirass",
-        hands="Flam. Manopolas +2",
+        head="Blistering Sallet +1",
+        body="Hjarrandi Breast.",
+        hands="Gleti's Gauntlets",
         legs=jse.empyrean.legs,
-        feet="Flam. Gambieras +2",
+        feet="Gleti's Boots",
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
         waist="Sailfi Belt +1",
-        left_ear="Moonshade Earring",
-        right_ear="Sherida Earring",
-        left_ring="Sroda Ring",
+        left_ear="Sherida Earring",
+        right_ear="Sroda Earring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -709,16 +707,16 @@ function get_sets()
     sets.ws["Drakesbane"].low_buff = {
         ranged=empty,
         ammo="Coiste Bodhar",
-        head=jse.empyrean.head,
+        head="Blistering Sallet +1",
         body="Hjarrandi Breast.",
         hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
-        feet="Gleti's Boots",
+        feet="Flam. Gambieras +2",
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
         waist="Sailfi Belt +1",
-        left_ear="Moonshade Earring",
-        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Sroda Ring",
+        left_ear="Sherida Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
@@ -746,14 +744,14 @@ function get_sets()
         head=jse.empyrean.head,
         body=jse.empyrean.body,
         hands=jse.relic.hands,
-        legs="Gleti's Breeches",
+        legs="Nyame Flanchard",
         feet="Nyame Sollerets",
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
         waist="Sailfi Belt +1",
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
         left_ring="Epaminondas's Ring",
-        right_ring="Sroda Ring",
+        right_ring="Niqmaddu Ring",
         back=jse.capes.str_wsd,
     }
 
@@ -763,14 +761,14 @@ function get_sets()
         head=jse.empyrean.head,
         body="Nyame Mail",
         hands=jse.relic.hands,
-        legs="Nyame Flanchard",
+        legs=jse.empyrean.legs,
         feet=jse.empyrean.feet,
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
-        waist="Kentarch Belt +1",
+        waist="Sailfi Belt +1",
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
         left_ring="Epaminondas's Ring",
-        right_ring="Rufescent Ring",
+        right_ring="Niqmaddu Ring",
         back=jse.capes.str_wsd,
     }
 
@@ -803,7 +801,7 @@ function get_sets()
         waist="Kentarch Belt +1",
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
-        left_ring="Epaminondas's Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Rufescent Ring",
         back=jse.capes.str_wsd,
     }
@@ -821,7 +819,7 @@ function get_sets()
         waist="Fotia Belt",
         left_ear="Moonshade Earring",
         right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Epaminondas's Ring",
+        left_ring="Niqmaddu Ring",
         right_ring="Sroda Ring",
         back=jse.capes.str_wsd,
     }
@@ -835,11 +833,11 @@ function get_sets()
         legs="Nyame Flanchard",
         feet="Nyame Sollerets",
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
-        waist="Kentarch Belt +1",
+        waist="Sailfi Belt +1",
         left_ear="Thrud Earring",
         right_ear="Moonshade Earring",
         left_ring="Epaminondas's Ring",
-        right_ring="Rufescent Ring",
+        right_ring="Niqmaddu Ring",
         back=jse.capes.str_wsd,
     }
 
