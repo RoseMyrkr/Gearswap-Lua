@@ -10,8 +10,7 @@ include("Modes.lua")
     -- Switch to Ephramad's Ring (sigh....)
     -- Consider ody specific engaged sets (this means no Hasso or Last Resort) and allow for lower gear haste in regular sets
 
--- Sim my sets now that I have the Odin body + Relic head upgraded
--- Set up shining one and regular sets, and do high buff and low buff for both
+-- Potentially have separate engaged sets
 
 ----------------------------------------------------------------
 -- VARIABLES & COMMANDS
@@ -154,8 +153,17 @@ function get_sets()
     -- "Idle" is treated as a keyword and refers to whichever set the current idle mode is using.
 
     weapon_sets = {
-        ["Shining One"] = {
+         ["Trishula"] = {
             index = 1,
+            gear = {
+                main="Trishula",
+                sub="Utu Grip",
+            },
+            engaged_sets = {"TP", "Safety"},
+            overrides = {},
+        },
+        ["Shining One"] = {
+            index = 2,
             gear = {
                 main="Shining One",
                 sub="Utu Grip",
@@ -164,7 +172,7 @@ function get_sets()
             overrides = {},
         },
         ["Naegling"] = {
-            index = 2,
+            index = 3,
             gear = {
                 main="Naegling",
                 sub=empty,
@@ -178,7 +186,7 @@ function get_sets()
             },
         },
         ["Mafic Cudgel"] = {
-            index = 3,
+            index = 4,
             gear = {
                 main="Mafic Cudgel",
                 sub=empty,
@@ -192,7 +200,7 @@ function get_sets()
             },
         },
         ["Malignance Pole"] = {
-            index = 4,
+            index = 5,
             gear = {
                 main="Malignance Pole",
                 sub="Utu Grip",
@@ -201,7 +209,7 @@ function get_sets()
             overrides = {},
         },
         ["Malevolence"] = {
-            index = 5,
+            index = 6,
             gear = {
                 main="Malevolence",
                 sub=empty,
@@ -480,10 +488,252 @@ function get_sets()
     }
 
     ----------------------------------------------------------------
-    -- SHINING ONE WEAPONSKILLS
+    -- NORMAL WEAPONSKILLS
     ----------------------------------------------------------------
 
     sets.ws.default = { -- Generic physical, based on Stardiver because shrug
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head=jse.relic.head,
+        body="Gleti's Cuirass",
+        hands=jse.empyrean.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck="Fotia Gorget",
+        waist="Sailfi Belt +1",
+        left_ear="Sherida Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_da,
+    }
+
+    sets.ws.default.low_buff = { -- Generic physical, based on Stardiver because shrug
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head=jse.relic.head,
+        body=jse.empyrean.body,
+        hands=jse.empyrean.hands,
+        legs=jse.empyrean.legs,
+        feet=jse.empyrean.feet,
+        neck="Fotia Gorget",
+        waist="Sailfi Belt +1",
+        left_ear="Sherida Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_da,
+    }
+
+    sets.ws["Impulse Drive"] = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body="Nyame Mail",
+        hands=jse.relic.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
+        right_ear="Thrud Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Impulse Drive"].low_buff = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body=jse.empyrean.body,
+        hands=jse.relic.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
+        right_ear="Thrud Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Epaminondas's Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Penta Thrust"] = {
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head=jse.empyrean.head,
+        body="Gleti's Cuirass",
+        hands=jse.empyrean.hands,
+        legs="Nyame Flanchard",
+        feet=jse.empyrean.feet,
+        neck="Rep. Plat. Medal",
+        waist="Sailfi Belt +1",
+        left_ear="Sherida Earring",
+        right_ear="Thrud Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Petrov Ring",
+        back=jse.capes.str_da,
+    }
+
+    sets.ws["Penta Thrust"].low_buff = {
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head=jse.empyrean.head,
+        body=jse.empyrean.body,
+        hands=jse.empyrean.hands,
+        legs=jse.empyrean.legs,
+        feet=jse.empyrean.feet,
+        neck="Rep. Plat. Medal",
+        waist="Sailfi Belt +1",
+        left_ear="Sherida Earring",
+        right_ear="Thrud Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_da,
+    }
+
+    sets.ws["Stardiver"] = {
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head=jse.relic.head,
+        body="Gleti's Cuirass",
+        hands=jse.empyrean.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck="Fotia Gorget",
+        waist="Sailfi Belt +1",
+        left_ear="Sherida Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_da,
+    }
+
+    sets.ws["Stardiver"].low_buff = {
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head=jse.relic.head,
+        body=jse.empyrean.body,
+        hands=jse.empyrean.hands,
+        legs=jse.empyrean.legs,
+        feet=jse.empyrean.feet,
+        neck="Fotia Gorget",
+        waist="Sailfi Belt +1",
+        left_ear="Sherida Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_da,
+    }
+
+    sets.ws["Sonic Thrust"] = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body="Nyame Mail",
+        hands=jse.relic.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
+        right_ear="Thrud Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Epaminondas's Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Sonic Thrust"].low_buff = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body="Nyame Mail",
+        hands=jse.relic.hands,
+        legs=jse.AF.legs,
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
+        right_ear="Thrud Earring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Epaminondas's Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Camlann's Torment"] = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body=jse.empyrean.body,
+        hands=jse.relic.hands,
+        legs="Gleti's Breeches",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Thrud Earring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Niqmaddu Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Camlann's Torment"].low_buff = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body="Nyame Mail",
+        hands=jse.relic.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Thrud Earring",
+        right_ear="Epaminondas's Ring",
+        left_ring="Niqmaddu Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Drakesbane"] = {
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head="Blistering Sallet +1",
+        body="Hjarrandi Breast.",
+        hands="Flam. Manopolas +2",
+        legs=jse.empyrean.legs,
+        feet="Flam. Gambieras +2",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Sherida Earring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Niqmaddu Ring",
+        right_ring="Lehko's Ring",
+        back=jse.capes.str_crit,
+    }
+
+    sets.ws["Drakesbane"].low_buff = {
+        ranged=empty,
+        ammo="Coiste Bodhar",
+        head="Blistering Sallet +1",
+        body="Hjarrandi Breast.",
+        hands="Flam. Manopolas +2",
+        legs=jse.empyrean.legs,
+        feet="Flam. Gambieras +2",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Moonshade Earring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Niqmaddu Ring",
+        right_ring="Lehko's Ring",
+        back=jse.capes.str_crit,
+    }
+
+    ----------------------------------------------------------------
+    -- SHINING ONE WEAPONSKILLS
+    ----------------------------------------------------------------
+
+    sets.ws.default.shining_one = { -- Generic physical, based on Stardiver because shrug
         ranged=empty,
         ammo="Coiste Bodhar",
         head="Blistering Sallet +1",
@@ -500,7 +750,7 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws.default.low_buff = { -- Generic physical, based on Stardiver because shrug
+    sets.ws.default.shining_one.low_buff = { -- Generic physical, based on Stardiver because shrug
         ranged=empty,
         ammo="Coiste Bodhar",
         head="Blistering Sallet +1",
@@ -517,7 +767,7 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Impulse Drive"] = {
+    sets.ws["Impulse Drive"].shining_one = {
         ranged=empty,
         ammo="Knobkierrie",
         head=jse.empyrean.head,
@@ -534,7 +784,7 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Impulse Drive"].low_buff = {
+    sets.ws["Impulse Drive"].shining_one.low_buff = {
         ranged=empty,
         ammo="Knobkierrie",
         head="Blistering Sallet +1",
@@ -551,7 +801,7 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Penta Thrust"] = {
+    sets.ws["Penta Thrust"].shining_one = {
         ranged=empty,
         ammo="Coiste Bodhar",
         head="Blistering Sallet +1",
@@ -568,7 +818,7 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Penta Thrust"].low_buff = {
+    sets.ws["Penta Thrust"].shining_one.low_buff = {
         ranged=empty,
         ammo="Coiste Bodhar",
         head="Blistering Sallet +1",
@@ -585,7 +835,7 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Stardiver"] = {
+    sets.ws["Stardiver"].shining_one = {
         ranged=empty,
         ammo="Coiste Bodhar",
         head="Blistering Sallet +1",
@@ -602,7 +852,7 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Stardiver"].low_buff = {
+    sets.ws["Stardiver"].shining_one.low_buff = {
         ranged=empty,
         ammo="Coiste Bodhar",
         head="Blistering Sallet +1",
@@ -619,7 +869,7 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Sonic Thrust"] = {
+    sets.ws["Sonic Thrust"].shining_one = {
         ranged=empty,
         ammo="Knobkierrie",
         head=jse.empyrean.head,
@@ -636,7 +886,7 @@ function get_sets()
         back=jse.capes.str_wsd,
     }
 
-    sets.ws["Sonic Thrust"].low_buff = {
+    sets.ws["Sonic Thrust"].shining_one.low_buff = {
         ranged=empty,
         ammo="Knobkierrie",
         head="Blistering Sallet +1",
@@ -653,7 +903,7 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Cammlain's Torment"] = {
+    sets.ws["Camlann's Torment"].shining_one = {
         ranged=empty,
         ammo="Knobkierrie",
         head=jse.empyrean.head,
@@ -670,7 +920,7 @@ function get_sets()
         back=jse.capes.str_wsd,
     }
 
-    sets.ws["Cammlain's Torment"].low_buff = {
+    sets.ws["Camlann's Torment"].shining_one.low_buff = {
         ranged=empty,
         ammo="Knobkierrie",
         head=jse.empyrean.head,
@@ -687,24 +937,24 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Drakesbane"] = {
+    sets.ws["Drakesbane"].shining_one = {
         ranged=empty,
         ammo="Coiste Bodhar",
         head="Blistering Sallet +1",
-        body="Hjarrandi Breast.",
-        hands="Gleti's Gauntlets",
+        body="Gleti's Cuirass",
+        hands="Flam. Manopolas +2",
         legs=jse.empyrean.legs,
-        feet="Gleti's Boots",
+        feet="Flam. Gambieras +2",
         neck={ name="Dgn. Collar +1", augments={'Path: A',}},
         waist="Sailfi Belt +1",
         left_ear="Sherida Earring",
-        right_ear="Sroda Earring",
+        right_ear="Moonshade Earring",
         left_ring="Niqmaddu Ring",
         right_ring="Lehko's Ring",
         back=jse.capes.str_crit,
     }
 
-    sets.ws["Drakesbane"].low_buff = {
+    sets.ws["Drakesbane"].shining_one.low_buff = {
         ranged=empty,
         ammo="Coiste Bodhar",
         head="Blistering Sallet +1",
@@ -721,6 +971,10 @@ function get_sets()
         back=jse.capes.str_crit,
     }
 
+    ----------------------------------------------------------------
+    -- OTHER WEAPONSKILLS
+    ----------------------------------------------------------------
+
     sets.ws["Raiden Thrust"] = {
         ranged=empty,
         ammo="Knobkierrie",
@@ -736,6 +990,57 @@ function get_sets()
         left_ring="Epaminondas's Ring",
         right_ring="Metamor. Ring +1",
         back=jse.capes.str_wsd, -- Replace with INT WSD
+    }
+
+    sets.ws["Retribution"] = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body=jse.empyrean.body,
+        hands=jse.relic.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Fotia Belt",
+        left_ear="Moonshade Earring",
+        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+        left_ring="Niqmaddu Ring",
+        right_ring="Sroda Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Retribution"].low_buff = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head=jse.empyrean.head,
+        body="Nyame Mail",
+        hands=jse.relic.hands,
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
+        waist="Sailfi Belt +1",
+        left_ear="Thrud Earring",
+        right_ear="Moonshade Earring",
+        left_ring="Epaminondas's Ring",
+        right_ring="Niqmaddu Ring",
+        back=jse.capes.str_wsd,
+    }
+
+    sets.ws["Aeolian Edge"] = {
+        ranged=empty,
+        ammo="Knobkierrie",
+        head="Nyame Helm",
+        body="Sacro Breastplate",
+        hands="Nyame Gauntlets",
+        legs="Nyame Flanchard",
+        feet="Nyame Sollerets",
+        neck="Sibyl Scarf",
+        waist="Orpheus's Sash",
+        left_ear="Moonshade Earring",
+        right_ear="Friomisi Earring",
+        left_ring="Epaminondas's Ring",
+        right_ring="Metamor. Ring +1",
+        back="Alabaster Mantle", -- Replace with INT WSD
     }
 
     sets.ws["Savage Blade"] = {
@@ -772,7 +1077,7 @@ function get_sets()
         back=jse.capes.str_wsd,
     }
 
-    sets.ws["Judgement"] = {
+    sets.ws["Judgment"] = {
         ranged=empty,
         ammo="Knobkierrie",
         head=jse.empyrean.head,
@@ -789,7 +1094,7 @@ function get_sets()
         back=jse.capes.str_wsd,
     }
 
-    sets.ws["Judgement"].low_buff = {
+    sets.ws["Judgment"].low_buff = {
         ranged=empty,
         ammo="Knobkierrie",
         head=jse.empyrean.head,
@@ -804,59 +1109,6 @@ function get_sets()
         left_ring="Niqmaddu Ring",
         right_ring="Rufescent Ring",
         back=jse.capes.str_wsd,
-    }
-
-    -- Staff
-    sets.ws["Retribution"] = {
-        ranged=empty,
-        ammo="Knobkierrie",
-        head=jse.empyrean.head,
-        body=jse.empyrean.body,
-        hands=jse.relic.hands,
-        legs="Nyame Flanchard",
-        feet="Nyame Sollerets",
-        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
-        waist="Fotia Belt",
-        left_ear="Moonshade Earring",
-        right_ear={ name="Pel. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
-        left_ring="Niqmaddu Ring",
-        right_ring="Sroda Ring",
-        back=jse.capes.str_wsd,
-    }
-
-    sets.ws["Retribution"].low_buff = {
-        ranged=empty,
-        ammo="Knobkierrie",
-        head=jse.empyrean.head,
-        body="Nyame Mail",
-        hands=jse.relic.hands,
-        legs="Nyame Flanchard",
-        feet="Nyame Sollerets",
-        neck={ name="Dgn. Collar +1", augments={'Path: A',}},
-        waist="Sailfi Belt +1",
-        left_ear="Thrud Earring",
-        right_ear="Moonshade Earring",
-        left_ring="Epaminondas's Ring",
-        right_ring="Niqmaddu Ring",
-        back=jse.capes.str_wsd,
-    }
-
-    -- Dagger
-    sets.ws["Aeolian Edge"] = {
-        ranged=empty,
-        ammo="Knobkierrie",
-        head="Nyame Helm",
-        body="Sacro Breastplate",
-        hands="Nyame Gauntlets",
-        legs="Nyame Flanchard",
-        feet="Nyame Sollerets",
-        neck="Sibyl Scarf",
-        waist="Orpheus's Sash",
-        left_ear="Moonshade Earring",
-        right_ear="Friomisi Earring",
-        left_ring="Epaminondas's Ring",
-        right_ring="Metamor. Ring +1",
-        back="Alabaster Mantle", -- Replace with INT WSD
     }
 
     ----------------------------------------------------------------
@@ -944,46 +1196,26 @@ function precast(spell)
         add_to_chat(123, "Consider disabling the speed toggle!")
     end
 
-    --[[
-
-    Potential handling for shining one vs other polearm sets
-    There is potential for extending for accuracy
-    Test how this works AFTER I've gotten Trishula
-
-    sets.ws["Impulse Drive"]
-    sets.ws["Impulse Drive"].low_buff
-    sets.ws["Impulse Drive"].shining_one
-    sets.ws["Impulse Drive"].shining_one.low_buff
-
-    local ws_set = sets.ws.default
-
-    if sets.ws[spell.name] then
-        ws_set = sets.ws[spell.name]
-    end
-    
-    if weapon_mode.current == "Shining One" and ws_set.shining_one then -- Tbh this allows for a default.shining_one lol
-        ws_set = ws_set.shining_one
-    end
-    
-    if low_buff == "On" and ws_set.low_buff then
-        ws_set = ws_set.low_buff
-    end
-
-    equip_set_and_weapon(ws_set) -- Unhandled Weapon Skills
-    
-    ]]
-
-
     if spell.type == "WeaponSkill" then
+        -- Default set
+        local ws_set = sets.ws.default
+
+        -- If the set exists, ws_set becomes this set
         if sets.ws[spell.name] then
-            if low_buff == "On" and sets.ws[spell.name].low_buff then
-                equip_set_and_weapon(sets.ws[spell.name].low_buff)
-            else
-                equip_set_and_weapon(sets.ws[spell.name])
-            end
-        else
-            equip_set_and_weapon(sets.ws.default) -- Unhandled Weapon Skills
+            ws_set = sets.ws[spell.name]
         end
+
+        -- If using Shining One, use the appropriate variant if it exists
+        if weapon_mode.current == "Shining One" and ws_set.shining_one then
+            ws_set = ws_set.shining_one
+        end
+
+        -- If we have low buffs, use the low buff variant if it exists
+        if low_buff == "On" and ws_set.low_buff then
+            ws_set = ws_set.low_buff
+        end
+
+        equip_set_and_weapon(ws_set)
 
     elseif spell.action_type == "Ability" then
         if sets.ja[spell.name] then
